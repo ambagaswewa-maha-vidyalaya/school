@@ -1,0 +1,394 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PL / Ambagaswewa Maha Vidyalaya</title>
+    <style>
+        /* Global Styles & School Colors (Deep maroon & Gold) */
+        :root {
+            --primary-color: #800000; /* Deep Green */
+            --secondary-color: #d4af37; /* Gold */
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .school-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .school-location {
+            font-size: 1rem;
+            color: #bdc3c7;
+        }
+
+        nav {
+            background-color: #800000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Container & Tabs Logic */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        /* Stats Cards (Home) */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), #117a58);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Visual Placeholders */
+        .img-placeholder {
+            width: 100%;
+            height: 350px;
+            background-color: #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-bottom: 25px;
+            border: 2px dashed #cbd5e1;
+            text-transform: uppercase;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Notices & Exams Styles */
+        .notice-item, .exam-item {
+            border-left: 5px solid var(--primary-color);
+            background: var(--light-color);
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .notice-date, .exam-date {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer-highlight {
+            color: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; }
+            nav button { width: 100%; text-align: center; padding: 12px; }
+            .school-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- School Header -->
+    <header>
+        <div class="school-title">PL / AMBAGASWEWA MAHA VIDYALAYA</div>
+        <div class="school-location">Maha Ambagaswewa, Medirigiriya</div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav>
+        <button class="nav-btn active" onclick="openTab(event, 'home')">Home</button>
+        <button class="nav-btn" onclick="openTab(event, 'school')">School</button>
+        <button class="nav-btn" onclick="openTab(event, 'notice')">Special Notice</button>
+        <button class="nav-btn" onclick="openTab(event, 'exams')">Exams</button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+
+        <!-- HOME TAB -->
+        <div id="home" class="tab-content active">
+            <!-- Placeholder for Main School Image -->
+ <div class="img-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://z-p3-scontent.fcmb7-1.fna.fbcdn.net/v/t39.30808-6/523482914_122138096144786757_5108020722513757915_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x720&ctp=s1280x720&_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=e_mzRRWNLXMQ7kNvwGK4paw&_nc_oc=AdrqPYWj7HSP_kavnHxVN5L02BkRoDgqRa_OtM2CD2B_GYihUe4sCvpOLW8Qp1cjE3w&_nc_zt=23&_nc_ht=z-p3-scontent.fcmb7-1.fna&_nc_gid=SYtIvvNE0LhdyJm5-uMS_w&_nc_ss=7b289&oh=00_Af8rUhYz9ZN7yXki1MjoteSsbY0tkmU1ubhxS4VRFuqnoA&oe=6A372CC9'); color: white; font-size: 1.5rem;">
+             <marquee>   Welcome to Ambagaswewa Maha Vidyalaya </marquee>
+            </div>
+           <br>
+
+	<center> 
+<div class="message-container">
+  <img src="C:/Users/AMV/Downloads/WhatsApp Image 2026-06-16 at 6.11.26 PM.jpeg" alt="Principal's Photo" class="principal-img">
+  
+  <div class="message-text">
+    <h2>Message from the Principal</h2>
+    <p>Welcome to our School. We are dedicated to fostering an environment of academic excellence, innovation, and character building. Our mission is to empower students to meet global challenges while remaining grounded in core values.</p>
+    <p>Together, let us build a brighter future for our leaders of tomorrow.</p>
+    <p class="signature"><strong>- Mrs.D.N.Chandralatha - </strong></p>
+  </div>
+</div>
+
+<style>
+  /* Container layout */
+  .message-container {
+    display: flex;
+    align-items: center; /* Aligns image and text vertically in the center */
+    gap: 40px;           /* Adds space between the image and the text */
+    max-width: 900px;    /* Limits the width so it looks good on big screens */
+    margin: 40px auto;   /* Centers the whole container on the page */
+    padding: 20px;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Round Principal Image */
+  .principal-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;       /* Makes it perfectly round */
+    object-fit: cover;        /* Prevents squishing */
+    border: 5px solid #800000; /* Maroon border */
+    flex-shrink: 0;           /* Prevents the image from getting squeezed */
+  }
+
+  /* Text styling */
+  .message-text h2 {
+    color: #800000;           /* Maroon heading */
+    margin-top: 0;
+    font-size: 28px;
+  }
+
+  .message-text p {
+    color: #333;
+    line-height: 1.6;         /* Makes the text easier to read */
+    font-size: 16px;
+  }
+
+  .message-text .signature {
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  /* Responsive Design: Stacks them vertically on mobile phones */
+  @media (max-width: 768px) {
+    .message-container {
+      flex-direction: column; /* Switches from side-by-side to top-and-bottom */
+      text-align: center;     /* Centers text on mobile */
+    }
+  }
+</style>
+<hr>
+
+
+       </center> 
+            <p >Welcome to the official web portal of PL / Ambagaswewa Maha Vidyalaya. We are committed to nurturing disciplined, educated, and well-rounded individuals who will lead the nation tomorrow. Our school provides a supportive and challenging environment where every student can achieve their full potential.</p>
+            
+            <!-- School Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>950+</h3>
+                    <p>Students Enrolled</p>
+                </div>
+                <div class="stat-card">
+                    <h3>50</h3>
+                    <p>Expert Teachers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>1C</h3>
+                    <p>School Type</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCHOOL TAB -->
+        <div id="school" class="tab-content">
+            <div class="img-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://z-p3-scontent.fcmb7-1.fna.fbcdn.net/v/t39.30808-6/557521421_122148160382786757_4609107867645831198_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x720&ctp=s1280x720&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_ohc=tjxbkydz4YkQ7kNvwFGe2ir&_nc_oc=AdpySKv3RVW5f_x5OzzF6WSnz6Pix5hxyoPSujZBh4pD59ddJIp06jRUz3dtjOqDEAU&_nc_zt=23&_nc_ht=z-p3-scontent.fcmb7-1.fna&_nc_gid=LI03CVjT7Ppk7FDZTng4Hw&_nc_ss=7b289&oh=00_Af9K2WOwgNRm8dg-4EWYWWQUrWL7mNbixt0k34c2_R8dTg&oe=6A374D78'); color: white; font-size: 1.5rem;">
+                Our School Culture & Staff
+            </div>
+            <h2>About Our School</h2>
+            <p style="margin-bottom: 20px;">School is located at MAHA AMBAGASWEWA, MEDIRIGIRIYA . This institute's Education level is Prov.. It is in the Polonnaruwa district under North Central provinence. Its education zone is Hingurakgoda under Medirigiriya Educational division. It offers classes from G1-13.</p>
+            
+            <a href="https://www.edncp.lk/ht/tta.php"> North Central Province Education Department </a>
+            
+<h3>Vision & Mission</h3>
+            <p><strong>Vision:</strong> To produce intellectually enlightened and morally upright citizens capable of facing global challenges.</p>
+            <p><strong>Mission:</strong> To provide quality primary and secondary education by fostering critical thinking, creativity, and values through a dedicated staff and modern learning resources.</p>
+        </div>
+
+        <!-- SPECIAL NOTICE TAB -->
+        <div id="notice" class="tab-content">
+            <h2>School Notice Board</h2>
+            
+            <div class="notice-item">
+                <div class="notice-date">June 15, 2026</div>
+                <h3>Admissions for Grade 1 </h3>
+                <p>Applications will open soon</p>
+            </div>
+
+            <div class="notice-item">
+                <div class="notice-date">May 28, 2026</div>
+                <h3>Annual Sports Meet Update</h3>
+                <p>It will be informed soon.</p>
+            </div>
+
+            <div class="notice-item">
+                <div class="notice-date">May 10, 2026</div>
+                <h3>Teacher-Parent Meeting</h3>
+                <p>It will be informed soon.</p>
+            </div>
+        </div>
+
+        <!-- EXAMS TAB -->
+        <div id="exams" class="tab-content">
+            <h2>Examination Updates & Schedules</h2>
+            <div class="img-placeholder" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200&auto=format&fit=crop'); color: white; font-size: 1.5rem;">
+                Exams & Assessments Portal
+            </div>
+
+            <div class="exam-item">
+                <div class="exam-date">Coming Soon</div>
+                <h3>Second Term Test Timetable</h3>
+                <p>The secound term test will started on 14th july 2026</p>
+            </div>
+
+            <div class="exam-item">
+                <div class="exam-date">Released</div>
+                <h3>G.C.E. O/L Revision Classes</h3>
+                <p>Special seminar schedules for Ordinary Level candidates have been finalized. Classes is held at every weekdays from 1.30 PM to 3.00.PM.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Contact & Footer Info -->
+    <footer>
+        <p>© 2026 PL / Ambagaswewa Maha Vidyalaya. All Rights Reserved.</p>
+        <p>📍 Address: <span class="footer-highlight">Maha Ambagaswewa, Medirigiriya</span></p>
+        <p>📞 Contact Number: <span class="footer-highlight">027-5656456</span></p>
+    </footer>
+
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab contents
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // Remove active class from all buttons
+            tablinks = document.getElementsByClassName("nav-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            // Show current tab and add active class to button
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
